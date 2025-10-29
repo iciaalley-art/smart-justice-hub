@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Justice Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        .chat-message {
+            animation: messageSlide 0.3s ease-out;
+        }
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .btn-primary {
+            background: #1E3A8A;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #1E40AF;
+            transform: translateY(-1px);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+        }
+        .chat-gradient {
+            background: linear-gradient(to bottom, #ffffff 0%, #f3f4f6 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 cursor-pointer" onclick="showPage('homepage')">Smart Justice Hub</h1>
+                        <p class="text-xs text-gray-500 font-medium">Public Attorney's Office</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('homepage')" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="#" onclick="showPage('about')" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">About</a>
+                    <a href="#" onclick="showPage('contact')" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+                    <button onclick="showPage('login')" class="btn-primary text-white px-6 py-2.5 rounded-xl font-medium shadow-lg">Login</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Homepage -->
+    <div id="homepage" class="page">
+        <section class="hero-gradient text-white py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-10"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-left">
+                        <h2 class="text-6xl font-bold mb-6 leading-tight">Access Justice Made <span class="text-blue-200">Simple</span></h2>
+                        <p class="text-xl mb-8 text-blue-100 leading-relaxed">Connect with qualified PAO lawyers, manage your legal cases, and get the justice you deserve through our intelligent platform.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="showPage('login')" class="bg-white text-blue-800 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-all shadow-xl">Get Started</button>
+                            <button onclick="showPage('about')" class="border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white hover:text-blue-800 transition-all">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="hidden lg:flex justify-center">
+                        <div class="w-96 h-96 bg-white bg-opacity-10 rounded-3xl flex items-center justify-center backdrop-blur-sm">
+                            <svg class="w-48 h-48 text-white opacity-80" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">Powerful Features</h3>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Everything you need to access quality legal representation and manage your cases efficiently</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center p-8 bg-white rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3 text-gray-900">Smart Matching</h4>
+                        <p class="text-gray-600 leading-relaxed">AI-powered system matches you with the perfect lawyer for your case</p>
+                    </div>
+                    <div class="text-center p-8 bg-white rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3 text-gray-900">Case Management</h4>
+                        <p class="text-gray-600 leading-relaxed">Track your case progress and manage appointments seamlessly</p>
+                    </div>
+                    <div class="text-center p-8 bg-white rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3 text-gray-900">24/7 AI Support</h4>
+                        <p class="text-gray-600 leading-relaxed">Get instant legal guidance and support anytime you need it</p>
+                    </div>
+                    <div class="text-center p-8 bg-white rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3 text-gray-900">Free Legal Aid</h4>
+                        <p class="text-gray-600 leading-relaxed">Access quality legal representation at no cost through PAO</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">How It Works</h3>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Get started with legal assistance in just three simple steps</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="relative mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto shadow-xl">
+                                <span class="text-2xl font-bold text-white">1</span>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-900">Create Account</h4>
+                        <p class="text-gray-600 text-lg leading-relaxed">Register as a citizen or lawyer to access our comprehensive legal platform</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="relative mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto shadow-xl">
+                                <span class="text-2xl font-bold text-white">2</span>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-900">Get Matched</h4>
+                        <p class="text-gray-600 text-lg leading-relaxed">Our AI system connects you with the perfect lawyer based on your legal needs</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="relative mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto shadow-xl">
+                                <span class="text-2xl font-bold text-white">3</span>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-semibold mb-4 text-gray-900">Get Justice</h4>
+                        <p class="text-gray-600 text-lg leading-relaxed">Manage your case, track progress, and achieve the legal outcome you deserve</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4">What Our Users Say</h3>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Real stories from people who found justice through our platform</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-lg">👤</span>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-900">Maria Santos</h5>
+                                <p class="text-sm text-gray-600">Labor Case Client</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed italic">"The AI matching system connected me with the perfect lawyer for my case. The process was smooth and I got the justice I deserved."</p>
+                        <div class="flex mt-4">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-lg">👤</span>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-900">Juan Dela Cruz</h5>
+                                <p class="text-sm text-gray-600">Family Law Client</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed italic">"Smart Justice Hub made legal assistance accessible to me. The platform is user-friendly and the lawyers are highly qualified."</p>
+                        <div class="flex mt-4">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg card-hover border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-lg">👤</span>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-900">Ana Reyes</h5>
+                                <p class="text-sm text-gray-600">Criminal Case Client</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed italic">"I was able to track my case progress in real-time and communicate easily with my lawyer. Highly recommended platform!"</p>
+                        <div class="flex mt-4">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page hidden">
+        <div class="min-h-screen flex">
+            <!-- Left Side - Illustration -->
+            <div class="hidden lg:flex lg:w-1/2 hero-gradient relative overflow-hidden">
+                <div class="absolute inset-0 bg-black opacity-20"></div>
+                <div class="relative z-10 flex flex-col justify-center items-center p-12 text-white">
+                    <div class="w-64 h-64 bg-white bg-opacity-20 rounded-3xl flex items-center justify-center mb-8 backdrop-blur-sm">
+                        <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl font-bold mb-4 text-center">Welcome to Smart Justice Hub</h2>
+                    <p class="text-xl text-blue-100 text-center max-w-md">Your gateway to accessible legal representation and justice for all</p>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+                <div class="max-w-md w-full space-y-8">
+                    <!-- Logo -->
+                    <div class="text-center">
+                        <div class="flex items-center justify-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-2xl font-bold text-gray-900">Smart Justice Hub</h1>
+                                <p class="text-xs text-gray-500 font-medium">Public Attorney's Office</p>
+                            </div>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+                        <p class="text-gray-600">Sign in to your account</p>
+                    </div>
+
+                    <!-- Login Tabs -->
+                    <div class="flex bg-gray-100 rounded-xl p-1" id="login-tabs">
+                        <button onclick="setActiveTab('citizen')" id="citizen-tab" class="flex-1 py-3 px-4 rounded-lg font-medium transition-all bg-white text-blue-600 shadow-sm">
+                            Client/User Login
+                        </button>
+                        <button onclick="setActiveTab('lawyer')" id="lawyer-tab" class="flex-1 py-3 px-4 rounded-lg font-medium transition-all text-gray-600 hover:text-gray-900">
+                            Lawyer Login
+                        </button>
+                    </div>
+
+                    <form onsubmit="handleLogin(event)" class="space-y-6">
+                        <!-- Email Input with Icon -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                                    </svg>
+                                </div>
+                                <input type="email" required class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Password Input with Icon -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <input type="password" required class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                            </label>
+                            <a href="#" onclick="showPage('forgot-password')" class="text-sm text-blue-600 hover:text-blue-500 font-medium">Forgot password?</a>
+                        </div>
+
+                        <!-- Large Blue Login Button -->
+                        <button type="submit" id="login-button" data-user-type="citizen" class="w-full btn-primary text-white py-4 px-6 rounded-xl text-lg font-semibold shadow-lg">
+                            Sign In as Client
+                        </button>
+                    </form>
+
+                    <div class="text-center">
+                        <p class="text-sm text-gray-600">Don't have an account? 
+                            <a href="#" onclick="showPage('register')" class="text-blue-600 hover:text-blue-500 font-medium">Create Account</a>
+                        </p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="text-center pt-8 border-t border-gray-100">
+                        <p class="text-xs text-gray-500">&copy; 2024 Smart Justice Hub. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="register" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4">
+            <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow-lg">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Create Account</h2>
+                    <p class="text-gray-600">Join ePAO</p>
+                </div>
+                <form onsubmit="handleRegister(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="citizen">Citizen</option>
+                            <option value="lawyer">Lawyer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Create Account</button>
+                </form>
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">Already have an account? 
+                        <a href="#" onclick="showPage('login')" class="text-blue-600 hover:text-blue-500 font-medium">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Page -->
+    <div id="forgot-password" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4">
+            <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow-lg">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Reset Password</h2>
+                    <p class="text-gray-600">Enter your email to receive reset instructions</p>
+                </div>
+                <form onsubmit="handleForgotPassword(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">Send Reset Link</button>
+                </form>
+                <div class="text-center">
+                    <a href="#" onclick="showPage('login')" class="text-blue-600 hover:text-blue-500 font-medium">Back to Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Citizen Dashboard -->
+    <div id="citizen-dashboard" class="page hidden">
+        <!-- Dashboard Header -->
+        <div class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-2xl font-bold text-gray-900">Welcome, John Doe!</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                        </svg>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center">
+                            <span class="text-white font-semibold">JD</span>
+                        </div>
+                        <div class="hidden md:block">
+                            <p class="text-sm font-medium text-gray-900">John Doe</p>
+                            <p class="text-xs text-gray-500">Citizen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="w-64 bg-blue-900 h-screen fixed left-0 top-20 slide-in">
+                <nav class="p-4 space-y-2">
+                    <a href="#" onclick="showDashboardSection('citizen-home')" class="flex items-center space-x-3 p-3 rounded-xl bg-blue-800 text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                        </svg>
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('chatbot')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">AI Chatbot</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('appointments')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">My Appointments</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('case')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">My Case</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('lawyers')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                        </svg>
+                        <span class="font-medium">Lawyers</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('notifications')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                        </svg>
+                        <span class="font-medium">Notifications</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('requirements')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">Requirements</span>
+                    </a>
+                    <a href="#" onclick="showDashboardSection('profile')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">Profile</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="ml-64 flex-1 p-8 bg-gray-50">
+                <!-- Dashboard Home -->
+                <div id="citizen-home" class="dashboard-section">
+                    <!-- Stats Cards -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg cursor-pointer card-hover border border-blue-200" onclick="showDashboardSection('appointments')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-blue-600 text-sm font-medium">Next Appointment</p>
+                                    <p class="text-3xl font-bold text-blue-800 mt-2">Tomorrow</p>
+                                    <p class="text-sm text-blue-600 mt-1">2:00 PM with Atty. Santos</p>
+                                </div>
+                                <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl shadow-lg cursor-pointer card-hover border border-green-200" onclick="showDashboardSection('case')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-green-600 text-sm font-medium">Active Case</p>
+                                    <p class="text-3xl font-bold text-green-800 mt-2">In Progress</p>
+                                    <p class="text-sm text-green-600 mt-1">Labor Dispute Case</p>
+                                </div>
+                                <div class="w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-2xl shadow-lg cursor-pointer card-hover border border-orange-200" onclick="showDashboardSection('requirements')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-orange-600 text-sm font-medium">Pending Requirements</p>
+                                    <p class="text-3xl font-bold text-orange-800 mt-2">3</p>
+                                    <p class="text-sm text-orange-600 mt-1">Documents needed</p>
+                                </div>
+                                <div class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lawyer Profile Preview -->
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Your Assigned Lawyer</h3>
+                        <div class="flex items-center space-x-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                <span class="text-2xl text-white font-bold">MS</span>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-2xl font-bold text-gray-900">Atty. Maria Santos</h4>
+                                <p class="text-lg text-gray-600 mt-1">Labor Law Specialist</p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">5 Years Experience</span>
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Labor Law</span>
+                                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">⭐ 4.8 Rating</span>
+                                </div>
+                            </div>
+                            <button onclick="showDashboardSection('chatbot')" class="btn-primary text-white px-8 py-4 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+                    </div>
+
+                    <!-- Case Updates / Notifications -->
+                    <div class="mt-8 bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Recent Updates</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Case Progress Update</h4>
+                                    <p class="text-gray-600 text-sm mt-1">Your labor dispute case has been scheduled for mediation on January 15, 2025</p>
+                                    <p class="text-xs text-gray-500 mt-2">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-xl border border-green-200">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Document Received</h4>
+                                    <p class="text-gray-600 text-sm mt-1">Your termination letter has been successfully uploaded and reviewed</p>
+                                    <p class="text-xs text-gray-500 mt-2">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chatbot -->
+                <div id="chatbot" class="dashboard-section hidden">
+                    <div class="flex gap-6 h-full">
+                        <!-- Left Sidebar - Case Categories -->
+                        <div class="w-80 bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                            <h3 class="text-xl font-bold mb-6 text-gray-900">Case Categories</h3>
+                            <div class="space-y-3">
+                                <button onclick="quickMessage('Labor dispute')" class="w-full flex items-center space-x-3 p-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all text-left">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span class="font-medium">Labor Disputes</span>
+                                </button>
+                                <button onclick="quickMessage('Family law')" class="w-full flex items-center space-x-3 p-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all text-left">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm3 5a2 2 0 114 0v1a1 1 0 11-2 0V9a1 1 0 10-2 0v3a1 1 0 11-2 0V9z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span class="font-medium">Family Law</span>
+                                </button>
+                                <button onclick="quickMessage('Criminal case')" class="w-full flex items-center space-x-3 p-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all text-left">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span class="font-medium">Criminal Cases</span>
+                                </button>
+                                <button onclick="quickMessage('Civil case')" class="w-full flex items-center space-x-3 p-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all text-left">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span class="font-medium">Civil Cases</span>
+                                </button>
+                                <button onclick="quickMessage('Property dispute')" class="w-full flex items-center space-x-3 p-3 rounded-xl hover:bg-blue-50 hover:text-blue-700 transition-all text-left">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                                    </svg>
+                                    <span class="font-medium">Property Disputes</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Main Chat Area -->
+                        <div class="flex-1 bg-white rounded-2xl shadow-lg border border-gray-100 flex flex-col chat-gradient">
+                            <!-- Chat Header -->
+                            <div class="p-6 border-b border-gray-200">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-gray-900">AI Legal Assistant</h3>
+                                        <p class="text-sm text-gray-500">Online • Ready to help</p>
+                                    </div>
+                                    <button class="ml-auto p-2 text-gray-400 hover:text-gray-600 rounded-lg">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Chat Messages -->
+                            <div class="flex-1 p-6 overflow-y-auto" id="chat-messages">
+                                <div class="chat-message mb-6">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="bg-blue-500 text-white p-4 rounded-2xl rounded-tl-md max-w-md shadow-lg">
+                                            <p>Hello! I'm your AI legal assistant. I can help you understand your legal rights, find the right lawyer, and guide you through the legal process. How can I assist you today?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chat Input -->
+                            <div class="p-6 border-t border-gray-200">
+                                <div class="flex space-x-4">
+                                    <div class="flex-1 relative">
+                                        <input type="text" id="chat-input" placeholder="Type your legal question..." class="w-full pl-4 pr-12 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg">
+                                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 text-gray-400 hover:text-gray-600">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <button onclick="sendMessage()" class="btn-primary text-white px-8 py-4 rounded-2xl font-semibold shadow-lg">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel - Matched Lawyers -->
+                        <div class="w-80 bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                            <h3 class="text-xl font-bold mb-6 text-gray-900">Recommended Lawyers</h3>
+                            <div class="space-y-4">
+                                <div class="p-4 border border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+                                            <span class="text-white font-bold text-sm">MS</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Atty. Maria Santos</h4>
+                                            <p class="text-sm text-gray-600">Labor Law</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">⭐ 4.8</span>
+                                        <span class="text-xs text-gray-500">5 years exp.</span>
+                                    </div>
+                                    <button onclick="connectToLawyer('Maria Santos')" class="w-full btn-primary text-white py-2 rounded-lg text-sm font-medium">Connect</button>
+                                </div>
+                                
+                                <div class="p-4 border border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center">
+                                            <span class="text-white font-bold text-sm">JC</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Atty. Juan Cruz</h4>
+                                            <p class="text-sm text-gray-600">Criminal Law</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">⭐ 4.9</span>
+                                        <span class="text-xs text-gray-500">8 years exp.</span>
+                                    </div>
+                                    <button onclick="connectToLawyer('Juan Cruz')" class="w-full btn-primary text-white py-2 rounded-lg text-sm font-medium">Connect</button>
+                                </div>
+                                
+                                <div class="p-4 border border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-md transition-all">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                            <span class="text-white font-bold text-sm">AR</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Atty. Ana Reyes</h4>
+                                            <p class="text-sm text-gray-600">Family Law</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">⭐ 4.7</span>
+                                        <span class="text-xs text-gray-500">6 years exp.</span>
+                                    </div>
+                                    <button onclick="connectToLawyer('Ana Reyes')" class="w-full btn-primary text-white py-2 rounded-lg text-sm font-medium">Connect</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments -->
+                <div id="appointments" class="dashboard-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">My Appointments</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold text-lg">Case Consultation</h3>
+                                    <p class="text-gray-600">with Atty. Maria Santos</p>
+                                    <p class="text-sm text-gray-500 mt-2">📅 Tomorrow, Dec 15, 2024 • 2:00 PM</p>
+                                    <p class="text-sm text-gray-500">📍 PAO Office, Quezon City</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">Reschedule</button>
+                                    <button class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold text-lg">Document Review</h3>
+                                    <p class="text-gray-600">with Atty. Maria Santos</p>
+                                    <p class="text-sm text-gray-500 mt-2">📅 Dec 20, 2024 • 10:00 AM</p>
+                                    <p class="text-sm text-gray-500">📍 Virtual Meeting</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">Reschedule</button>
+                                    <button class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Details -->
+                <div id="case" class="dashboard-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">My Case</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="border-b pb-4 mb-4">
+                            <h3 class="text-xl font-semibold">Labor Dispute Case</h3>
+                            <p class="text-gray-600">Case #: LD-2024-001</p>
+                            <span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm mt-2">In Progress</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">Case Details</h4>
+                                <p class="text-sm text-gray-600 mb-2"><strong>Type:</strong> Unfair Labor Practice</p>
+                                <p class="text-sm text-gray-600 mb-2"><strong>Filed:</strong> November 15, 2024</p>
+                                <p class="text-sm text-gray-600 mb-2"><strong>Lawyer:</strong> Atty. Maria Santos</p>
+                                <p class="text-sm text-gray-600"><strong>Next Hearing:</strong> January 10, 2025</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Case Progress</h4>
+                                <div class="space-y-2">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm">Case filed</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm">Initial consultation completed</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                        <span class="text-sm">Awaiting documents</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+                                        <span class="text-sm text-gray-500">Mediation scheduled</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lawyers -->
+                <div id="lawyers" class="dashboard-section hidden">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold mb-2 text-gray-900">PAO Lawyers Profiles</h2>
+                        <p class="text-gray-600">Find and connect with qualified legal professionals</p>
+                    </div>
+                    
+                    <!-- Search / Filter Bar -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-100">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="flex-1 relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <input type="text" placeholder="Search lawyers by name or expertise..." class="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg">
+                            </div>
+                            <div class="relative">
+                                <select class="px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-lg bg-white min-w-48">
+                                    <option>All Specialties</option>
+                                    <option>Labor Law</option>
+                                    <option>Family Law</option>
+                                    <option>Criminal Law</option>
+                                    <option>Civil Law</option>
+                                    <option>Property Law</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lawyer Profile Cards -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 card-hover">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                                    <span class="text-3xl text-white font-bold">MS</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">Atty. Maria Santos</h3>
+                                <p class="text-gray-600 font-medium">Labor Law Specialist</p>
+                                <div class="flex justify-center items-center mt-3">
+                                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-sm text-gray-500 ml-2 font-medium">(4.8 rating)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Experience:</span>
+                                    <span class="text-sm font-semibold text-gray-900">5 Years</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">Labor Law</span>
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">Employment</span>
+                                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-medium">Disputes</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">Specializes in labor disputes, employment law, and workplace rights. Dedicated to protecting workers' interests.</p>
+                            
+                            <button onclick="connectToLawyer('Maria Santos')" class="w-full btn-primary text-white py-3 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 card-hover">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                                    <span class="text-3xl text-white font-bold">JC</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">Atty. Juan Cruz</h3>
+                                <p class="text-gray-600 font-medium">Criminal Law Expert</p>
+                                <div class="flex justify-center items-center mt-3">
+                                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-sm text-gray-500 ml-2 font-medium">(4.9 rating)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Experience:</span>
+                                    <span class="text-sm font-semibold text-gray-900">8 Years</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-medium">Criminal Law</span>
+                                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-medium">Defense</span>
+                                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-medium">Prosecution</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">Expert in criminal defense and prosecution with extensive courtroom experience. Committed to justice and fair representation.</p>
+                            
+                            <button onclick="connectToLawyer('Juan Cruz')" class="w-full btn-primary text-white py-3 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 card-hover">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                                    <span class="text-3xl text-white font-bold">AR</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">Atty. Ana Reyes</h3>
+                                <p class="text-gray-600 font-medium">Family Law Advocate</p>
+                                <div class="flex justify-center items-center mt-3">
+                                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-sm text-gray-500 ml-2 font-medium">(4.7 rating)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Experience:</span>
+                                    <span class="text-sm font-semibold text-gray-900">6 Years</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-xs font-medium">Family Law</span>
+                                    <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-medium">Custody</span>
+                                    <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-xs font-medium">Divorce</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">Compassionate advocate for families dealing with custody, divorce, and domestic relations. Focused on protecting children's welfare.</p>
+                            
+                            <button onclick="connectToLawyer('Ana Reyes')" class="w-full btn-primary text-white py-3 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 card-hover">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                                    <span class="text-3xl text-white font-bold">RM</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">Atty. Roberto Martinez</h3>
+                                <p class="text-gray-600 font-medium">Civil Law Specialist</p>
+                                <div class="flex justify-center items-center mt-3">
+                                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-sm text-gray-500 ml-2 font-medium">(4.6 rating)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Experience:</span>
+                                    <span class="text-sm font-semibold text-gray-900">7 Years</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-medium">Civil Law</span>
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">Contracts</span>
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">Torts</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">Experienced in civil litigation, contract disputes, and personal injury cases. Dedicated to achieving favorable outcomes for clients.</p>
+                            
+                            <button onclick="connectToLawyer('Roberto Martinez')" class="w-full btn-primary text-white py-3 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 card-hover">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                                    <span class="text-3xl text-white font-bold">LG</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">Atty. Lisa Garcia</h3>
+                                <p class="text-gray-600 font-medium">Property Law Expert</p>
+                                <div class="flex justify-center items-center mt-3">
+                                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-sm text-gray-500 ml-2 font-medium">(4.8 rating)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Experience:</span>
+                                    <span class="text-sm font-semibold text-gray-900">9 Years</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-medium">Property Law</span>
+                                    <span class="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-xs font-medium">Real Estate</span>
+                                    <span class="bg-lime-100 text-lime-800 px-3 py-1 rounded-full text-xs font-medium">Land Disputes</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">Specializes in property disputes, real estate transactions, and land ownership issues. Helps clients navigate complex property laws.</p>
+                            
+                            <button onclick="connectToLawyer('Lisa Garcia')" class="w-full btn-primary text-white py-3 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 card-hover">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-gradient-to-br from-rose-500 to-rose-600 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                                    <span class="text-3xl text-white font-bold">DT</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-1">Atty. David Torres</h3>
+                                <p class="text-gray-600 font-medium">Administrative Law</p>
+                                <div class="flex justify-center items-center mt-3">
+                                    <span class="text-yellow-400 text-lg">⭐⭐⭐⭐⭐</span>
+                                    <span class="text-sm text-gray-500 ml-2 font-medium">(4.5 rating)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600">Experience:</span>
+                                    <span class="text-sm font-semibold text-gray-900">4 Years</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-violet-100 text-violet-800 px-3 py-1 rounded-full text-xs font-medium">Admin Law</span>
+                                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-medium">Government</span>
+                                    <span class="bg-slate-100 text-slate-800 px-3 py-1 rounded-full text-xs font-medium">Regulatory</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-6 leading-relaxed">Handles administrative law cases, government disputes, and regulatory compliance issues. Expert in navigating bureaucratic processes.</p>
+                            
+                            <button onclick="connectToLawyer('David Torres')" class="w-full btn-primary text-white py-3 rounded-xl font-semibold shadow-lg text-lg">Connect</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div id="notifications" class="dashboard-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Notifications</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-lg border-l-4 border-blue-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Appointment Reminder</h3>
+                                    <p class="text-gray-600 text-sm">Your consultation with Atty. Maria Santos is tomorrow at 2:00 PM</p>
+                                    <p class="text-xs text-gray-500 mt-1">2 hours ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">✕</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-lg border-l-4 border-green-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Case Update</h3>
+                                    <p class="text-gray-600 text-sm">Your labor dispute case has been scheduled for mediation</p>
+                                    <p class="text-xs text-gray-500 mt-1">1 day ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">✕</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-lg border-l-4 border-orange-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Document Required</h3>
+                                    <p class="text-gray-600 text-sm">Please submit your employment contract for case review</p>
+                                    <p class="text-xs text-gray-500 mt-1">3 days ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirements -->
+                <div id="requirements" class="dashboard-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Required Documents</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-semibold text-lg">Employment Contract</h3>
+                                    <p class="text-gray-600 text-sm">Original copy of your employment agreement</p>
+                                    <span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs mt-2">Pending</span>
+                                </div>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Upload</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-semibold text-lg">Payslips</h3>
+                                    <p class="text-gray-600 text-sm">Last 6 months of salary statements</p>
+                                    <span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs mt-2">Pending</span>
+                                </div>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Upload</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="font-semibold text-lg">Termination Letter</h3>
+                                    <p class="text-gray-600 text-sm">Official notice of employment termination</p>
+                                    <span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs mt-2">Submitted</span>
+                                </div>
+                                <button class="bg-gray-400 text-white px-4 py-2 rounded-lg cursor-not-allowed">Uploaded</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div id="profile" class="dashboard-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">My Profile</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center space-x-6 mb-6">
+                            <div class="w-24 h-24 bg-gray-300 rounded-full flex items-center justify-center">
+                                <span class="text-3xl">👤</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold">John Doe</h3>
+                                <p class="text-gray-600">Citizen</p>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg mt-2 hover:bg-blue-700 transition-colors">Change Photo</button>
+                            </div>
+                        </div>
+                        
+                        <form class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" value="John" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" value="Doe" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" value="john.doe@email.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                <input type="tel" value="+63 912 345 6789" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                                <textarea class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3">123 Main Street, Quezon City, Metro Manila</textarea>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lawyer Dashboard -->
+    <div id="lawyer-dashboard" class="page hidden">
+        <!-- Dashboard Header -->
+        <div class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-2xl font-bold text-gray-900">Welcome, Atty. Reyes!</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                        </svg>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center">
+                                <span class="text-white font-semibold">AR</span>
+                            </div>
+                            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full" title="Available"></div>
+                        </div>
+                        <div class="hidden md:block">
+                            <p class="text-sm font-medium text-gray-900">Atty. Ana Reyes</p>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                <p class="text-xs text-gray-500">Available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="w-64 bg-blue-900 h-screen fixed left-0 top-20 slide-in">
+                <nav class="p-4 space-y-2">
+                    <a href="#" onclick="showLawyerSection('lawyer-home')" class="flex items-center space-x-3 p-3 rounded-xl bg-blue-800 text-white shadow-sm">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                        </svg>
+                        <span class="font-medium">Home</span>
+                    </a>
+                    <a href="#" onclick="showLawyerSection('clients')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                        </svg>
+                        <span class="font-medium">My Clients</span>
+                    </a>
+                    <a href="#" onclick="showLawyerSection('schedule')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">My Schedule</span>
+                    </a>
+                    <a href="#" onclick="showLawyerSection('cases')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">Assigned Cases</span>
+                    </a>
+                    <a href="#" onclick="showLawyerSection('lawyer-notifications')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                        </svg>
+                        <span class="font-medium">Notifications</span>
+                    </a>
+                    <a href="#" onclick="showLawyerSection('lawyer-profile')" class="flex items-center space-x-3 p-3 rounded-xl text-blue-100 hover:bg-blue-800 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium">Profile</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="ml-64 flex-1 p-8 bg-gray-50">
+                <!-- Lawyer Dashboard Home -->
+                <div id="lawyer-home" class="lawyer-section">
+                    <!-- Stats Cards -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg cursor-pointer card-hover border border-blue-200" onclick="showLawyerSection('clients')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-blue-600 text-sm font-medium">Total Clients</p>
+                                    <p class="text-3xl font-bold text-blue-800 mt-2">12</p>
+                                    <p class="text-sm text-blue-600 mt-1">Active clients</p>
+                                </div>
+                                <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl shadow-lg cursor-pointer card-hover border border-green-200" onclick="showLawyerSection('cases')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-green-600 text-sm font-medium">Active Cases</p>
+                                    <p class="text-3xl font-bold text-green-800 mt-2">5</p>
+                                    <p class="text-sm text-green-600 mt-1">In progress</p>
+                                </div>
+                                <div class="w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-2xl shadow-lg cursor-pointer card-hover border border-orange-200" onclick="showLawyerSection('schedule')">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-orange-600 text-sm font-medium">Today's Appointments</p>
+                                    <p class="text-3xl font-bold text-orange-800 mt-2">2</p>
+                                    <p class="text-sm text-orange-600 mt-1">Scheduled today</p>
+                                </div>
+                                <div class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Case List Table -->
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                            <h3 class="text-2xl font-bold mb-6 text-gray-900">Case List</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="text-left py-3 px-2 text-sm font-semibold text-gray-700">Case #</th>
+                                            <th class="text-left py-3 px-2 text-sm font-semibold text-gray-700">Type</th>
+                                            <th class="text-left py-3 px-2 text-sm font-semibold text-gray-700">Status</th>
+                                            <th class="text-left py-3 px-2 text-sm font-semibold text-gray-700">Client</th>
+                                            <th class="text-left py-3 px-2 text-sm font-semibold text-gray-700">Next Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-100">
+                                        <tr class="hover:bg-gray-50 cursor-pointer transition-colors" onclick="openCaseDetails('12345')">
+                                            <td class="py-4 px-2 text-sm font-medium text-blue-600">12345</td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Divorce</td>
+                                            <td class="py-4 px-2">
+                                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Pending</span>
+                                            </td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Maria Cruz</td>
+                                            <td class="py-4 px-2 text-xs text-gray-600">Mediation 10/07 10AM</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 cursor-pointer transition-colors" onclick="openCaseDetails('12346')">
+                                            <td class="py-4 px-2 text-sm font-medium text-blue-600">12346</td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Theft</td>
+                                            <td class="py-4 px-2">
+                                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">Court Hearing</span>
+                                            </td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Juan Dela Rosa</td>
+                                            <td class="py-4 px-2 text-xs text-gray-600">Hearing 10/07 2PM</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 cursor-pointer transition-colors" onclick="openCaseDetails('12347')">
+                                            <td class="py-4 px-2 text-sm font-medium text-blue-600">12347</td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Labor</td>
+                                            <td class="py-4 px-2">
+                                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Ongoing</span>
+                                            </td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Lee Kim</td>
+                                            <td class="py-4 px-2 text-xs text-gray-600">Consultation 10/08 9AM</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 cursor-pointer transition-colors" onclick="openCaseDetails('12348')">
+                                            <td class="py-4 px-2 text-sm font-medium text-blue-600">12348</td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Family</td>
+                                            <td class="py-4 px-2">
+                                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">Completed</span>
+                                            </td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Ana Torres</td>
+                                            <td class="py-4 px-2 text-xs text-gray-600">Closed</td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 cursor-pointer transition-colors" onclick="openCaseDetails('12349')">
+                                            <td class="py-4 px-2 text-sm font-medium text-blue-600">12349</td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Corporate</td>
+                                            <td class="py-4 px-2">
+                                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Pending</span>
+                                            </td>
+                                            <td class="py-4 px-2 text-sm text-gray-900">Mark Reyes</td>
+                                            <td class="py-4 px-2 text-xs text-gray-600">Draft Document</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Recent Messages Panel -->
+                        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                            <h3 class="text-2xl font-bold mb-6 text-gray-900">Recent Messages</h3>
+                            <div class="space-y-4">
+                                <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors" onclick="openClientMessage('Maria Cruz')">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span class="text-white font-semibold text-sm">MC</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Maria Cruz</h4>
+                                            <p class="text-sm text-gray-600 mt-1">"Can we reschedule our mediation appointment?"</p>
+                                            <p class="text-xs text-gray-500 mt-2">2 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 bg-green-50 rounded-xl border border-green-200 cursor-pointer hover:bg-green-100 transition-colors" onclick="openClientMessage('Juan Dela Rosa')">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span class="text-white font-semibold text-sm">JD</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Juan Dela Rosa</h4>
+                                            <p class="text-sm text-gray-600 mt-1">"I received the hearing notice. Thank you for your help."</p>
+                                            <p class="text-xs text-gray-500 mt-2">5 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 bg-orange-50 rounded-xl border border-orange-200 cursor-pointer hover:bg-orange-100 transition-colors" onclick="openClientMessage('Lee Kim')">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span class="text-white font-semibold text-sm">LK</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-semibold text-gray-900">Lee Kim</h4>
+                                            <p class="text-sm text-gray-600 mt-1">"Please advise on labor case documentation requirements."</p>
+                                            <p class="text-xs text-gray-500 mt-2">1 day ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Clients -->
+                <div id="clients" class="lawyer-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">My Clients</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 card-hover cursor-pointer" onclick="openClientProfile('Maria Cruz')">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">MC</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900">Maria Cruz</h3>
+                                    <p class="text-sm text-gray-600">Divorce Case</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Case Status:</span>
+                                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Pending</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Next Meeting:</span>
+                                    <span class="text-gray-900 font-medium">Oct 7, 10AM</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">View Profile</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 card-hover cursor-pointer" onclick="openClientProfile('Juan Dela Rosa')">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">JD</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900">Juan Dela Rosa</h3>
+                                    <p class="text-sm text-gray-600">Theft Case</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Case Status:</span>
+                                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">Court Hearing</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Next Meeting:</span>
+                                    <span class="text-gray-900 font-medium">Oct 7, 2PM</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">View Profile</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 card-hover cursor-pointer" onclick="openClientProfile('Lee Kim')">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">LK</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900">Lee Kim</h3>
+                                    <p class="text-sm text-gray-600">Labor Case</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Case Status:</span>
+                                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Ongoing</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Next Meeting:</span>
+                                    <span class="text-gray-900 font-medium">Oct 8, 9AM</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Schedule -->
+                <div id="schedule" class="lawyer-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">My Schedule</h2>
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <h3 class="text-xl font-bold mb-6 text-gray-900">Today's Appointments</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Mediation Session</h4>
+                                    <p class="text-sm text-gray-600">Maria Cruz - Divorce Case</p>
+                                    <p class="text-xs text-gray-500">10:00 AM - 11:00 AM</p>
+                                </div>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Join</button>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 bg-red-50 rounded-xl border border-red-200">
+                                <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Court Hearing</h4>
+                                    <p class="text-sm text-gray-600">Juan Dela Rosa - Theft Case</p>
+                                    <p class="text-xs text-gray-500">2:00 PM - 4:00 PM</p>
+                                </div>
+                                <button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">Prepare</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assigned Cases -->
+                <div id="cases" class="lawyer-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">Assigned Cases</h2>
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Case #</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Case Type</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Status</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Client</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Next Action</th>
+                                        <th class="text-left py-4 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-4 px-4 text-sm font-medium text-blue-600">12345</td>
+                                        <td class="py-4 px-4 text-sm text-gray-900">Divorce</td>
+                                        <td class="py-4 px-4">
+                                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-medium">Pending</span>
+                                        </td>
+                                        <td class="py-4 px-4 text-sm text-gray-900">Maria Cruz</td>
+                                        <td class="py-4 px-4 text-sm text-gray-600">Mediation 10/07 10AM</td>
+                                        <td class="py-4 px-4">
+                                            <div class="flex space-x-2">
+                                                <button onclick="openCaseDetails('12345')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700">View</button>
+                                                <button onclick="addCaseNote('12345')" class="bg-green-600 text-white px-3 py-1 rounded text-xs hover:bg-green-700">Note</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-4 px-4 text-sm font-medium text-blue-600">12346</td>
+                                        <td class="py-4 px-4 text-sm text-gray-900">Theft</td>
+                                        <td class="py-4 px-4">
+                                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-medium">Court Hearing</span>
+                                        </td>
+                                        <td class="py-4 px-4 text-sm text-gray-900">Juan Dela Rosa</td>
+                                        <td class="py-4 px-4 text-sm text-gray-600">Hearing 10/07 2PM</td>
+                                        <td class="py-4 px-4">
+                                            <div class="flex space-x-2">
+                                                <button onclick="openCaseDetails('12346')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700">View</button>
+                                                <button onclick="addCaseNote('12346')" class="bg-green-600 text-white px-3 py-1 rounded text-xs hover:bg-green-700">Note</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="py-4 px-4 text-sm font-medium text-blue-600">12347</td>
+                                        <td class="py-4 px-4 text-sm text-gray-900">Labor</td>
+                                        <td class="py-4 px-4">
+                                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">Ongoing</span>
+                                        </td>
+                                        <td class="py-4 px-4 text-sm text-gray-900">Lee Kim</td>
+                                        <td class="py-4 px-4 text-sm text-gray-600">Consultation 10/08 9AM</td>
+                                        <td class="py-4 px-4">
+                                            <div class="flex space-x-2">
+                                                <button onclick="openCaseDetails('12347')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700">View</button>
+                                                <button onclick="addCaseNote('12347')" class="bg-green-600 text-white px-3 py-1 rounded text-xs hover:bg-green-700">Note</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div id="lawyer-notifications" class="lawyer-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">Notifications</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-blue-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">New Case Assignment</h3>
+                                    <p class="text-gray-600 text-sm">You have been assigned to a new corporate law case</p>
+                                    <p class="text-xs text-gray-500 mt-1">2 hours ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">✕</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-green-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Court Hearing Scheduled</h3>
+                                    <p class="text-gray-600 text-sm">Juan Dela Rosa's theft case hearing is scheduled for tomorrow at 2PM</p>
+                                    <p class="text-xs text-gray-500 mt-1">1 day ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">✕</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-orange-500">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Client Message</h3>
+                                    <p class="text-gray-600 text-sm">Maria Cruz sent you a message about rescheduling</p>
+                                    <p class="text-xs text-gray-500 mt-1">3 hours ago</p>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div id="lawyer-profile" class="lawyer-section hidden">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-900">My Profile</h2>
+                    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                        <div class="flex items-center space-x-6 mb-8">
+                            <div class="relative">
+                                <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center">
+                                    <span class="text-3xl text-white font-bold">AR</span>
+                                </div>
+                                <div class="absolute -bottom-2 -right-2 w-6 h-6 bg-green-500 border-4 border-white rounded-full"></div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Atty. Ana Reyes</h3>
+                                <p class="text-gray-600 text-lg">Family Law Specialist</p>
+                                <div class="flex items-center space-x-2 mt-2">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-sm text-gray-600">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" value="Ana" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" value="Reyes" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" value="ana.reyes@pao.gov.ph" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Specialization</label>
+                                <input type="text" value="Family Law, Custody, Divorce" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Years of Experience</label>
+                                <input type="number" value="6" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="available">Available</option>
+                                    <option value="busy">Busy</option>
+                                    <option value="offline">Offline</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700 transition-colors font-semibold">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page hidden">
+        <div class="container mx-auto px-4 py-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-8 text-gray-800">About ePAO</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 mb-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-blue-600">Platform Overview</h3>
+                        <p class="text-gray-600 mb-4">ePAO is a revolutionary digital platform that bridges the gap between citizens and legal assistance through the Public Attorney's Office (PAO).</p>
+                        <p class="text-gray-600">Our AI-powered system ensures that every Filipino has access to quality legal representation, regardless of their economic status.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-blue-600">Key Features</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> AI-powered lawyer matching</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Case management system</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Document management</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Appointment scheduling</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Real-time notifications</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 p-8 rounded-lg mb-12">
+                    <h3 class="text-2xl font-semibold mb-4 text-blue-600">PAO Mission</h3>
+                    <p class="text-gray-700 text-lg italic">"To provide free legal assistance to indigent litigants in criminal, civil, labor, administrative and other quasi-judicial cases."</p>
+                </div>
+
+                <div class="bg-green-50 p-8 rounded-lg">
+                    <h3 class="text-2xl font-semibold mb-4 text-green-600">PAO Vision</h3>
+                    <p class="text-gray-700 text-lg italic">"A society where the poor and the oppressed are empowered to seek and obtain justice through competent, dedicated and zealous legal representation."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page hidden">
+        <div class="container mx-auto px-4 py-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-8 text-gray-800">Contact Us</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-600">Get in Touch</h3>
+                        <form onsubmit="handleContactForm(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea required rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-600">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-blue-600">📍</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Address</h4>
+                                    <p class="text-gray-600">DOJ Building, Padre Faura Street<br>Ermita, Manila 1000</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-blue-600">📞</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Phone</h4>
+                                    <p class="text-gray-600 cursor-pointer hover:text-blue-600" onclick="window.open('tel:+6325234162', '_blank')">(02) 523-4162</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-blue-600">✉️</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Email</h4>
+                                    <p class="text-gray-600 cursor-pointer hover:text-blue-600" onclick="window.open('mailto:info@pao.gov.ph', '_blank')">info@pao.gov.ph</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-blue-600">🕒</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Office Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 8:00 AM - 12:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-900" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">ePAO</h3>
+                            <p class="text-blue-200 text-sm">Public Attorney's Office</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-100 leading-relaxed max-w-md">Empowering access to justice through technology and dedicated legal representation. Making legal assistance accessible to all Filipinos.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="showPage('homepage')" class="text-blue-200 hover:text-white transition-colors flex items-center space-x-2">
+                            <span>→</span><span>Home</span>
+                        </a></li>
+                        <li><a href="#" onclick="showPage('about')" class="text-blue-200 hover:text-white transition-colors flex items-center space-x-2">
+                            <span>→</span><span>About</span>
+                        </a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="text-blue-200 hover:text-white transition-colors flex items-center space-x-2">
+                            <span>→</span><span>Contact</span>
+                        </a></li>
+                        <li><a href="#" onclick="showPage('login')" class="text-blue-200 hover:text-white transition-colors flex items-center space-x-2">
+                            <span>→</span><span>Login</span>
+                        </a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-6">Connect With Us</h3>
+                    <div class="space-y-3">
+                        <a href="#" class="flex items-center space-x-3 text-blue-200 hover:text-white transition-colors">
+                            <div class="w-8 h-8 bg-blue-800 rounded-lg flex items-center justify-center">
+                                <span class="text-sm">📘</span>
+                            </div>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 text-blue-200 hover:text-white transition-colors">
+                            <div class="w-8 h-8 bg-blue-800 rounded-lg flex items-center justify-center">
+                                <span class="text-sm">🐦</span>
+                            </div>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 text-blue-200 hover:text-white transition-colors">
+                            <div class="w-8 h-8 bg-blue-800 rounded-lg flex items-center justify-center">
+                                <span class="text-sm">📧</span>
+                            </div>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-12 pt-8 text-center">
+                <p class="text-blue-200">&copy; 2024 ePAO. All rights reserved. | Public Attorney's Office</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let currentUserType = null;
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('fade-in');
+            }
+        }
+
+        // Dashboard navigation
+        function showDashboardSection(sectionId) {
+            // Hide all dashboard sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('fade-in');
+            }
+
+            // Update sidebar active state
+            document.querySelectorAll('#citizen-dashboard nav a').forEach(link => {
+                link.classList.remove('bg-blue-50', 'text-blue-700');
+                link.classList.add('hover:bg-gray-50');
+            });
+            
+            event.target.closest('a').classList.add('bg-blue-50', 'text-blue-700');
+            event.target.closest('a').classList.remove('hover:bg-gray-50');
+        }
+
+        // Lawyer dashboard navigation
+        function showLawyerSection(sectionId) {
+            // Hide all lawyer sections
+            document.querySelectorAll('.lawyer-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('fade-in');
+            }
+
+            // Update sidebar active state
+            document.querySelectorAll('#lawyer-dashboard nav a').forEach(link => {
+                link.classList.remove('bg-blue-800', 'text-white', 'shadow-sm');
+                link.classList.add('text-blue-100', 'hover:bg-blue-800', 'hover:text-white');
+            });
+            
+            if (event && event.target) {
+                const activeLink = event.target.closest('a');
+                if (activeLink) {
+                    activeLink.classList.add('bg-blue-800', 'text-white', 'shadow-sm');
+                    activeLink.classList.remove('text-blue-100', 'hover:bg-blue-800', 'hover:text-white');
+                }
+            }
+        }
+
+        // Lawyer dashboard functions
+        function openCaseDetails(caseId) {
+            alert(`Opening case details for Case #${caseId}. Here you would see the full case timeline, documents, and next actions.`);
+        }
+
+        function addCaseNote(caseId) {
+            const note = prompt(`Add a note for Case #${caseId}:`);
+            if (note) {
+                alert(`Note added to Case #${caseId}: "${note}"`);
+            }
+        }
+
+        function openClientProfile(clientName) {
+            alert(`Opening client profile for ${clientName}. Here you would see their case history, contact information, and communication options.`);
+        }
+
+        function openClientMessage(clientName) {
+            alert(`Opening message thread with ${clientName}. Here you would see the full conversation and be able to reply.`);
+        }
+
+        // Login tab functionality
+        function setActiveTab(userType) {
+            const citizenTab = document.getElementById('citizen-tab');
+            const lawyerTab = document.getElementById('lawyer-tab');
+            const loginButton = document.getElementById('login-button');
+            
+            if (userType === 'citizen') {
+                citizenTab.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+                citizenTab.classList.remove('text-gray-600', 'hover:text-gray-900');
+                lawyerTab.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+                lawyerTab.classList.add('text-gray-600', 'hover:text-gray-900');
+                loginButton.setAttribute('data-user-type', 'citizen');
+                loginButton.textContent = 'Sign In as Client';
+            } else {
+                lawyerTab.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+                lawyerTab.classList.remove('text-gray-600', 'hover:text-gray-900');
+                citizenTab.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+                citizenTab.classList.add('text-gray-600', 'hover:text-gray-900');
+                loginButton.setAttribute('data-user-type', 'lawyer');
+                loginButton.textContent = 'Sign In as Lawyer';
+            }
+        }
+
+        // Login handling
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const loginButton = document.getElementById('login-button');
+            const userType = loginButton.getAttribute('data-user-type');
+            
+            // Simulate login
+            currentUserType = userType;
+            
+            if (userType === 'citizen') {
+                showPage('citizen-dashboard');
+                showDashboardSection('citizen-home');
+            } else if (userType === 'lawyer') {
+                showPage('lawyer-dashboard');
+                showLawyerSection('lawyer-home');
+            }
+        }
+
+        // Registration handling
+        function handleRegister(event) {
+            event.preventDefault();
+            alert('Account created successfully! Please login to continue.');
+            showPage('login');
+        }
+
+        // Forgot password handling
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            alert('Password reset instructions have been sent to your email.');
+            showPage('login');
+        }
+
+        // Contact form handling
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        // Chat functionality
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addChatMessage(message, 'user');
+                input.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const responses = [
+                        "I understand you're dealing with a labor dispute. Let me connect you with our labor law specialists.",
+                        "Based on your case, I recommend Atty. Maria Santos who specializes in employment law.",
+                        "I'll need some additional information about your case. Can you provide more details about the incident?"
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addChatMessage(randomResponse, 'ai');
+                }, 1000);
+            }
+        }
+
+        function quickMessage(message) {
+            addChatMessage(message, 'user');
+            
+            setTimeout(() => {
+                if (message === 'Labor dispute') {
+                    addChatMessage("I can help you with labor disputes. Here are the documents you'll typically need: Employment contract, Payslips, Termination letter. I'm connecting you with Atty. Maria Santos who specializes in labor law.", 'ai');
+                } else if (message === 'Family law') {
+                    addChatMessage("For family law cases, I recommend Atty. Ana Reyes. She has extensive experience in family disputes and child custody cases.", 'ai');
+                } else if (message === 'Criminal case') {
+                    addChatMessage("For criminal cases, Atty. Juan Cruz is our top specialist with 8 years of experience in criminal defense.", 'ai');
+                }
+            }, 1000);
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message mb-4';
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="flex justify-end">
+                        <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">${message}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bg-gray-100 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Connect to lawyer
+        function connectToLawyer(lawyerName) {
+            alert(`Connection request sent to ${lawyerName}. They will be notified and will contact you soon.`);
+            showDashboardSection('chatbot');
+            addChatMessage(`Hello! I'm ${lawyerName}. I received your connection request. How can I help you with your legal matter?`, 'ai');
+        }
+
+        // Enter key support for chat
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chat-input');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+
+        // Initialize the app
+        showPage('homepage');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'996000a3f1cbfed3',t:'MTc2MTcxMjkwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
